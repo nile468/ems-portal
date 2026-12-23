@@ -267,14 +267,4 @@ npm run build
 
 ---
 
-## 🎓 College Project Explanation Notes
 
-When presenting this project to your professor or viva examiner, highlight the following design patterns:
-1. **Layered Architecture**: Clear separation of concerns between Controller (REST HTTP endpoints), Service (Business rules and transactions), and Repository (Data access).
-2. **Dual Data Access Pattern**:
-   - Why JPA? Object-Relational Mapping (ORM) speeds up standard CRUD development and handles lifecycle tracking.
-   - Why JDBC? Direct SQL with `JdbcTemplate` provides optimal performance for heavy aggregations (`COUNT`, `SUM`, `AVG`, `GROUP BY`) and fine-grained `LIKE` searches without ORM cache overhead.
-3. **Defense Against SQL Injection**: Search and filter queries use parameterized queries (`?`) rather than string concatenation.
-4. **Data Integrity & Validations**: Jakarta Bean Validation enforces required fields, email format, 10-digit phone constraints, and non-negative salary values.
-5. **RESTful Exception Handling**: Handled centrally via `@RestControllerAdvice`, returning uniform JSON error responses for HTTP 400, 404, 409, and 500 status codes.
-6. **Modern Component-Driven UI**: Built with React 18 functional components, custom hooks, reusable components (`StatCard`, `StatusBadge`, `EmployeeAvatar`, `ConfirmModal`, `Toast`, `Pagination`), custom CSS variables, and zero reliance on heavy component frameworks.
